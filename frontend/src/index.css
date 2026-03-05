@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-temple-gold: #FFD700;
+    --color-temple-maroon: #8B0000;
+    --color-temple-cream: #FFF8DC;
+    --color-temple-bronze: #CD7F32;
+    --color-temple-saffron: #FF9933;
+  }
+
+
+
+  body {
+    @apply bg-gradient-to-br from-temple-cream via-white to-temple-cream;
+    @apply font-english text-gray-900;
+    @apply antialiased;
+  }
+
+  .tamil-text {
+    @apply font-tamil;
+  }
+}
+
+@layer components {
+  /* Temple Card Component */
+  .temple-card {
+    @apply bg-white rounded-lg shadow-lg;
+    @apply border-2 border-temple-gold/30;
+    @apply hover:shadow-xl hover:border-temple-gold/50;
+    @apply transition-all duration-300;
+    @apply relative overflow-hidden;
+  }
+
+  .temple-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0;
+    @apply h-1 bg-gradient-to-r from-temple-maroon via-temple-gold to-temple-maroon;
+  }
+
+  /* Gold Button */
+  .btn-gold {
+    @apply px-6 py-3 rounded-lg;
+    @apply bg-gradient-to-r from-temple-gold to-yellow-500;
+    @apply text-temple-maroon font-semibold;
+    @apply hover:from-yellow-500 hover:to-temple-gold;
+    @apply shadow-md hover:shadow-lg;
+    @apply transition-all duration-300;
+    @apply transform hover:scale-105;
+  }
+
+  /* Maroon Button */
+  .btn-maroon {
+    @apply px-6 py-3 rounded-lg;
+    @apply bg-gradient-to-r from-temple-maroon to-red-800;
+    @apply text-temple-gold font-semibold;
+    @apply hover:from-red-800 hover:to-temple-maroon;
+    @apply shadow-md hover:shadow-lg;
+    @apply transition-all duration-300;
+  }
+
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+    @apply border border-white/20;
+    @apply shadow-xl;
+  }
+
+  /* Tamil Heading */
+  .tamil-heading {
+    @apply font-tamil text-temple-maroon;
+    @apply text-2xl md:text-3xl lg:text-4xl;
+    @apply font-bold tracking-wide;
+  }
+
+  /* Section Container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  /* Animated Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-temple-maroon via-temple-gold to-temple-maroon;
+    @apply bg-clip-text text-transparent;
+    @apply animate-gradient;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply inline-block w-8 h-8;
+    @apply border-4 border-temple-gold/30;
+    @apply border-t-temple-gold;
+    @apply rounded-full;
+    @apply animate-spin;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-temple-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-temple-gold), var(--color-temple-maroon));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-temple-maroon);
+}
